@@ -60,6 +60,7 @@ const teacherDropdownOpen = ref(false)
 const activeTeacherIndex = ref(-1)
 const teacherFieldRef = ref(null)
 const selectedGroup = ref('')
+const activityQuery = ref('')
 const includeImplication = ref(false)
 const availableOnly = ref(true)
 
@@ -107,6 +108,7 @@ function clearFilters() {
   teacherDropdownOpen.value = false
   activeTeacherIndex.value = -1
   selectedGroup.value = ''
+  activityQuery.value = ''
   includeImplication.value = false
   availableOnly.value = true
 }
@@ -234,6 +236,7 @@ const groupOptions = computed(() => {
 
 const filteredOpportunities = computed(() => {
   const q = normalizeKey(teacherQuery.value)
+  const activityTerms = normalizeKey(activityQuery.value).split(' ').filter(Boolean)
   return categoryScopedOpportunities.value.filter((item) => {
     if (selectedTeacher.value) {
       if (!item.teacherKeys.includes(selectedTeacher.value)) return false
@@ -248,6 +251,12 @@ const filteredOpportunities = computed(() => {
       if (selectedGroup.value === '__none__') {
         if (item.groups.length > 0) return false
       } else if (!item.groups.includes(selectedGroup.value)) {
+        return false
+      }
+    }
+    if (activityTerms.length > 0) {
+      const haystack = normalizeKey(`${item.title} ${item.description}`)
+      if (!activityTerms.every((term) => haystack.includes(term))) {
         return false
       }
     }
@@ -274,6 +283,7 @@ const hasActiveFilters = computed(
       selectedTeacher.value ||
         teacherQuery.value.trim() ||
         selectedGroup.value ||
+        activityQuery.value.trim() ||
         includeImplication.value ||
         !availableOnly.value
     )
@@ -472,6 +482,29 @@ onUnmounted(() => {
             {{ g.label }}
           </option>
         </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="activity-filter">{{ t.activity }}</label>
+        <div class="input-wrap">
+          <input
+            id="activity-filter"
+            v-model="activityQuery"
+            type="text"
+            autocomplete="off"
+            :placeholder="t.activityPlaceholder"
+          />
+          <button
+            v-if="activityQuery"
+            type="button"
+            class="btn-input-clear"
+            :aria-label="t.clearActivity"
+            :title="t.clearActivity"
+            @click="activityQuery = ''"
+          >
+            ×
+          </button>
+        </div>
       </div>
 
       <label class="checkbox-field" for="include-implication">
