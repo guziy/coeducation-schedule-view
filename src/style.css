@@ -75,6 +75,24 @@ body {
   text-decoration: underline;
 }
 
+.subtitle-sep {
+  margin: 0 7px;
+  color: var(--text-muted);
+}
+
+.header-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  vertical-align: -1px;
+}
+
+.icon-github {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
 .header-actions {
   display: flex;
   flex-wrap: wrap;

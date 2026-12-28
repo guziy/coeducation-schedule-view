@@ -51,6 +51,7 @@ export const translations = {
     footerAfter: 'opens the official sign-up page in a new tab.',
     feedbackText: 'Have a suggestion or found a bug?',
     feedbackLink: 'Open an issue on GitHub',
+    feedbackShort: 'Issues & suggestions',
     langAria: 'Language selection',
   },
   fr: {
@@ -105,6 +106,7 @@ export const translations = {
     footerAfter: 'ouvre la page officielle d’inscription dans un nouvel onglet.',
     feedbackText: 'Une suggestion ou un problème ?',
     feedbackLink: 'Ouvrir un ticket sur GitHub',
+    feedbackShort: 'Suggestions et bogues',
     langAria: 'Sélection de la langue',
   },
 }
