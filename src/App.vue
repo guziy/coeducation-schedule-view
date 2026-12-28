@@ -21,7 +21,9 @@ function getInitialLang() {
   } catch {
     // ignore storage errors
   }
-  return 'en'
+  const preferred =
+    (Array.isArray(navigator.languages) && navigator.languages[0]) || navigator.language || ''
+  return preferred.toLowerCase().startsWith('fr') ? 'fr' : 'en'
 }
 
 const lang = ref(getInitialLang())
