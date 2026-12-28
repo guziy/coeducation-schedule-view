@@ -790,8 +790,9 @@ body {
   }
 
   .slot-card .btn-volunteer {
-    width: 100%;
+    width: 200px;
+    max-width: 90%;
     height: 42px;
-    margin-top: 2px;
+    margin: 2px auto 0;
   }
 }
