@@ -51,6 +51,36 @@ npm run build
 
 The built files will be in the `dist` directory.
 
+### Deploy to GitHub Pages
+
+This project includes a deployment script that builds the application and deploys it to GitHub Pages.
+
+**Using the deployment script:**
+
+```bash
+chmod +x deploy.sh
+./deploy.sh
+```
+
+This script will:
+1. Clean the `dist` directory
+2. Build the production version
+3. Initialize a git repository in the dist folder
+4. Commit all changes
+5. Force push to the `gh-pages` branch
+
+**Manual deployment:**
+
+```bash
+npm run build
+cd dist
+git init
+git add -A
+git commit -m 'deploy'
+git push -f git@github.com:guziy/coeducation-schedule-view.git HEAD:gh-pages
+cd -
+```
+
 ### Preview Production Build
 
 ```bash
