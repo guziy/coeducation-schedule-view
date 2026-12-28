@@ -710,6 +710,11 @@ body {
     padding: 14px 14px 12px;
     border-bottom: 1px solid var(--border-subtle);
     min-width: 0;
+    background: var(--surface);
+  }
+
+  .slot-card:nth-child(even) {
+    background: var(--bg);
   }
 
   .slot-card:last-child {
