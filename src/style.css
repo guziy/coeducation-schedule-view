@@ -417,6 +417,13 @@ body {
   overflow-x: auto;
 }
 
+.schedule-cards {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .schedule-table {
   width: 100%;
   border-collapse: collapse;
@@ -463,11 +470,18 @@ body {
 
 .cell-date {
   font-weight: 500;
+  white-space: nowrap;
+}
+
+.cell-date-label,
+.cell-time-inline {
+  white-space: nowrap;
 }
 
 .cell-date .cell-time-inline {
   margin-left: 8px;
   color: var(--text-muted);
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 
@@ -672,31 +686,112 @@ body {
     margin-left: 0;
   }
 
-  /* Let the table shrink on phones instead of forcing a very wide layout:
-     cells wrap and padding is tightened. The table-scroll container still
-     provides horizontal scrolling if a row's minimum width exceeds the screen. */
-  .schedule-table th,
-  .schedule-table td {
-    padding: 8px 10px;
+  .filter-field {
+    min-width: 0;
+    max-width: none;
+    flex-basis: 100%;
+  }
+}
+
+/* The six-column table needs about 840px. Below that, show one card per slot. */
+@media (max-width: 960px) {
+  .table-scroll {
+    display: none;
   }
 
-  .schedule-table th {
-    white-space: normal;
+  .schedule-cards {
+    display: block;
   }
 
-  .cell-date,
-  .cell-group,
-  .cell-teacher,
-  .cell-activity {
-    white-space: normal;
-  }
-
-  .cell-activity {
+  .slot-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 14px 12px;
+    border-bottom: 1px solid var(--border-subtle);
     min-width: 0;
   }
 
-  .col-spots,
-  .col-action {
-    white-space: normal;
+  .slot-card:last-child {
+    border-bottom: none;
+  }
+
+  .slot-taken .slot-top,
+  .slot-taken .activity-title,
+  .slot-taken .activity-desc,
+  .slot-taken .slot-meta {
+    opacity: 0.62;
+  }
+
+  .slot-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .slot-when {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .slot-when .tag-day {
+    margin-left: 0;
+    flex: none;
+  }
+
+  .slot-date,
+  .slot-time {
+    white-space: nowrap;
+  }
+
+  .slot-date {
+    font-weight: 600;
+  }
+
+  .slot-time {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slot-card .activity-title,
+  .slot-card .activity-desc,
+  .slot-who {
+    overflow-wrap: break-word;
+  }
+
+  .slot-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+  }
+
+  .slot-who {
+    min-width: 0;
+  }
+
+  .slot-via {
+    margin-left: 6px;
+  }
+
+  .slot-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .slot-groups .group-badge {
+    margin-right: 0;
+  }
+
+  .slot-card .btn-volunteer {
+    width: 100%;
+    height: 42px;
+    margin-top: 2px;
   }
 }

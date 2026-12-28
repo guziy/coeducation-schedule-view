@@ -574,7 +574,8 @@ onUnmounted(() => {
         </p>
       </div>
 
-      <div v-else-if="filteredOpportunities.length > 0" class="table-scroll">
+      <template v-else-if="filteredOpportunities.length > 0">
+      <div class="table-scroll">
         <table class="schedule-table">
           <thead>
             <tr>
@@ -593,12 +594,11 @@ onUnmounted(() => {
               :class="{ 'row-taken': item.isTaken }"
             >
               <td class="cell-date">
-                <span><nobr>{{ rowDateLabel(item) }}</nobr></span>
+                <span class="cell-date-label">{{ rowDateLabel(item) }}</span>
+                <span class="cell-time-inline">{{ rowTimeRange(item) }}</span>
                 <span v-if="relativeDayTag(item.dateKey)" class="tag-day">
                   {{ relativeDayTag(item.dateKey) }}
                 </span>
-                <br/>
-                <span class="cell-time-inline"><nobr>{{ rowTimeRange(item) }}</nobr></span>
               </td>
               <td class="cell-group">
                 <template v-if="item.groups.length > 0">
@@ -658,6 +658,74 @@ onUnmounted(() => {
           </tbody>
         </table>
       </div>
+
+      <ul class="schedule-cards">
+        <li
+          v-for="item in filteredOpportunities"
+          :key="item.id"
+          class="slot-card"
+          :class="{ 'slot-taken': item.isTaken }"
+        >
+          <div class="slot-top">
+            <div class="slot-when">
+              <span class="slot-date">{{ rowDateLabel(item) }}</span>
+              <span class="slot-time">{{ rowTimeRange(item) }}</span>
+              <span v-if="relativeDayTag(item.dateKey)" class="tag-day">
+                {{ relativeDayTag(item.dateKey) }}
+              </span>
+            </div>
+            <span
+              class="spots-badge"
+              :class="item.isTaken ? 'spots-full' : 'spots-open'"
+            >
+              <template v-if="item.isTaken">{{ t.full }}</template>
+              <template v-else>{{ item.openSpots }} / {{ item.limit }}</template>
+            </span>
+          </div>
+
+          <div class="activity-title">
+            {{ item.title }}
+            <span v-if="item.isImplication" class="badge-implication">
+              {{ t.implicationBadge }}
+            </span>
+          </div>
+          <div v-if="item.description" class="activity-desc">
+            {{ item.description }}
+          </div>
+
+          <div class="slot-meta">
+            <div class="slot-who">
+              <span class="teacher-primary">{{ teacherDisplay(item) }}</span>
+              <span v-if="item.secondaryLabel" class="teacher-secondary slot-via">
+                {{ t.via(item.secondaryLabel) }}
+              </span>
+            </div>
+            <div v-if="item.groups.length > 0" class="slot-groups">
+              <span v-for="g in item.groups" :key="g" class="group-badge">{{ g }}</span>
+            </div>
+          </div>
+
+          <a
+            v-if="!item.isTaken"
+            :href="item.link"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-volunteer btn-open"
+          >
+            {{ t.volunteer }}
+          </a>
+          <button
+            v-else
+            type="button"
+            disabled
+            class="btn-volunteer btn-taken"
+            :title="t.takenTitle"
+          >
+            {{ t.volunteer }}
+          </button>
+        </li>
+      </ul>
+      </template>
     </section>
 
     <footer class="footer">
