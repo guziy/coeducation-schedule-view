@@ -624,6 +624,24 @@ body {
   text-align: center;
 }
 
+.footer p {
+  margin: 0;
+}
+
+.footer-feedback {
+  margin-top: 6px !important;
+}
+
+.footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 720px) {
   .page {
     padding: 18px 12px 36px;

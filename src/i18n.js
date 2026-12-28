@@ -49,6 +49,8 @@ export const translations = {
     tbd: 'TBD',
     footerBefore: 'Times shown in Eastern Time (Saint-Eustache). Clicking',
     footerAfter: 'opens the official sign-up page in a new tab.',
+    feedbackText: 'Have a suggestion or found a bug?',
+    feedbackLink: 'Open an issue on GitHub',
     langAria: 'Language selection',
   },
   fr: {
@@ -101,6 +103,8 @@ export const translations = {
     tbd: 'À déterminer',
     footerBefore: 'Heures affichées en heure de l’Est (Saint-Eustache). Cliquer sur',
     footerAfter: 'ouvre la page officielle d’inscription dans un nouvel onglet.',
+    feedbackText: 'Une suggestion ou un problème ?',
+    feedbackLink: 'Ouvrir un ticket sur GitHub',
     langAria: 'Sélection de la langue',
   },
 }

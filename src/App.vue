@@ -11,6 +11,7 @@ import {
 } from './utils/parseOpportunity'
 
 const SOURCE_PAGE_URL = 'https://coeur-a-coeur.cssmi.qc.ca/parents/benevolat/'
+const GITHUB_ISSUES_URL = 'https://github.com/guziy/coeducation-schedule-view/issues'
 const LANG_STORAGE_KEY = 'coed-schedule-lang'
 
 function getInitialLang() {
@@ -606,7 +607,15 @@ onUnmounted(() => {
     </section>
 
     <footer class="footer">
-      {{ t.footerBefore }} <strong>{{ t.volunteer }}</strong> {{ t.footerAfter }}
+      <p>
+        {{ t.footerBefore }} <strong>{{ t.volunteer }}</strong> {{ t.footerAfter }}
+      </p>
+      <p class="footer-feedback">
+        {{ t.feedbackText }}
+        <a :href="GITHUB_ISSUES_URL" target="_blank" rel="noopener noreferrer">
+          {{ t.feedbackLink }}
+        </a>
+      </p>
     </footer>
   </div>
 </template>
