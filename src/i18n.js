@@ -34,8 +34,7 @@ export const translations = {
     emptyTitle: 'No matching slots found',
     emptySubtitle:
       'Try clearing your filters or click Force reload to check for newly posted openings.',
-    colDate: 'Date',
-    colTime: 'Time',
+    colDateTime: 'Date & time',
     colGroup: 'Group',
     colTeacher: 'Teacher',
     colActivity: 'Activity',
@@ -92,8 +91,7 @@ export const translations = {
     emptyTitle: 'Aucune plage correspondante',
     emptySubtitle:
       'Essayez d’effacer vos filtres ou cliquez sur Actualiser pour vérifier les nouvelles ouvertures.',
-    colDate: 'Date',
-    colTime: 'Heure',
+    colDateTime: 'Date et heure',
     colGroup: 'Groupe',
     colTeacher: 'Enseignant·e',
     colActivity: 'Activité',

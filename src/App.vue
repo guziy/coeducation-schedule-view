@@ -578,8 +578,7 @@ onUnmounted(() => {
         <table class="schedule-table">
           <thead>
             <tr>
-              <th>{{ t.colDate }}</th>
-              <th>{{ t.colTime }}</th>
+              <th>{{ t.colDateTime }}</th>
               <th>{{ t.colGroup }}</th>
               <th>{{ t.colTeacher }}</th>
               <th>{{ t.colActivity }}</th>
@@ -594,12 +593,13 @@ onUnmounted(() => {
               :class="{ 'row-taken': item.isTaken }"
             >
               <td class="cell-date">
-                <span>{{ rowDateLabel(item) }}</span>
+                <span><nobr>{{ rowDateLabel(item) }}</nobr></span>
                 <span v-if="relativeDayTag(item.dateKey)" class="tag-day">
                   {{ relativeDayTag(item.dateKey) }}
                 </span>
+                <br/>
+                <span class="cell-time-inline"><nobr>{{ rowTimeRange(item) }}</nobr></span>
               </td>
-              <td class="cell-time">{{ rowTimeRange(item) }}</td>
               <td class="cell-group">
                 <template v-if="item.groups.length > 0">
                   <span v-for="g in item.groups" :key="g" class="group-badge">

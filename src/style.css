@@ -462,8 +462,13 @@ body {
 }
 
 .cell-date {
-  white-space: nowrap;
   font-weight: 500;
+}
+
+.cell-date .cell-time-inline {
+  margin-left: 8px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .tag-day {
@@ -476,12 +481,6 @@ body {
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-}
-
-.cell-time {
-  white-space: nowrap;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
 }
 
 .cell-group {
@@ -671,5 +670,33 @@ body {
 
   .btn-clear {
     margin-left: 0;
+  }
+
+  /* Let the table shrink on phones instead of forcing a very wide layout:
+     cells wrap and padding is tightened. The table-scroll container still
+     provides horizontal scrolling if a row's minimum width exceeds the screen. */
+  .schedule-table th,
+  .schedule-table td {
+    padding: 8px 10px;
+  }
+
+  .schedule-table th {
+    white-space: normal;
+  }
+
+  .cell-date,
+  .cell-group,
+  .cell-teacher,
+  .cell-activity {
+    white-space: normal;
+  }
+
+  .cell-activity {
+    min-width: 0;
+  }
+
+  .col-spots,
+  .col-action {
+    white-space: normal;
   }
 }
